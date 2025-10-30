@@ -1,0 +1,93 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+}
+
+/* Dark mode toggle */
+.dm-switch {
+    position: relative;
+    display: inline-block;
+    line-height: 0;
+}
+
+.dm-switch__checkbox {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.dm-switch__track {
+    width: 64px;
+    height: 32px;
+    border-radius: 9999px;
+    display: inline-block;
+    position: relative;
+    cursor: pointer;
+    background: #e5e7eb;
+    border: 1px solid rgba(0, 0, 0, .08);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .15);
+    transition: background .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+
+.dm-switch__knob {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #fde68a, #f59e0b);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, .2), inset 0 -1px 2px rgba(0, 0, 0, .2);
+    transition: transform .25s cubic-bezier(.2, .8, .2, 1), background .25s ease;
+}
+
+.dm-switch__icon {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: .6;
+    transition: opacity .25s ease, filter .25s ease, color .25s ease;
+    color: #6b7280;
+}
+
+.dm-switch__icon--sun {
+    left: 8px;
+    color: #f59e0b;
+}
+
+.dm-switch__icon--moon {
+    right: 8px;
+}
+
+.dm-switch__checkbox:focus+.dm-switch__track {
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, .35);
+}
+
+.dm-switch__checkbox:checked+.dm-switch__track {
+    background: #3b3f4a;
+    border-color: rgba(255, 255, 255, .08);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, .45);
+}
+
+.dm-switch__checkbox:checked+.dm-switch__track .dm-switch__knob {
+    transform: translateX(32px);
+    background: radial-gradient(circle at 30% 30%, #cbd5e1, #9ca3af);
+}
+
+.dm-switch__checkbox:checked+.dm-switch__track .dm-switch__icon--sun {
+    opacity: .35;
+    filter: grayscale(1);
+}
+
+.dm-switch__checkbox:checked+.dm-switch__track .dm-switch__icon--moon {
+    opacity: 1;
+    color: #e5e7eb;
+}
